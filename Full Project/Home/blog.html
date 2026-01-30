@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Lumina Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-zinc-950/90 backdrop-blur-md py-4 shadow-xl">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i data-lucide="camera" class="w-8 h-8 text-amber-500"></i>
+                    <span class="text-xl font-bold tracking-tighter text-white uppercase">Lumina Studio</span>
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Home</a>
+                <a href="about.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">About</a>
+                <a href="services.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Services</a>
+                <a href="featured-work.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Portfolio</a>
+                <a href="blog.html" class="nav-link text-sm tracking-widest uppercase text-amber-500">Blog</a>
+                <a href="contact.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Contact</a>
+                <button onclick="window.location.href='contact.html'"
+                    class="bg-amber-500 text-zinc-950 px-6 py-2 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-amber-400 transition-all">Book
+                    Now</button>
+            </div>
+
+            <button class="md:hidden text-white"
+                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-zinc-950 border-t border-zinc-800 py-8 px-6 flex flex-col space-y-6">
+            <a href="index.html" class="text-lg text-white font-light text-left">Home</a>
+            <a href="about.html" class="text-lg text-white font-light text-left">About</a>
+            <a href="services.html" class="text-lg text-white font-light text-left">Services</a>
+            <a href="featured-work.html" class="text-lg text-white font-light text-left">Portfolio</a>
+            <a href="blog.html" class="text-lg text-amber-500 font-bold text-left">Blog</a>
+            <a href="contact.html" class="text-lg text-white font-light text-left">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="pt-32 pb-20 px-6 text-center bg-zinc-900 border-b border-zinc-800">
+        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">Insights & <span
+                class="text-amber-500 italic">Stories</span></h1>
+        <div class="max-w-xl mx-auto relative mb-8">
+            <input type="text" placeholder="Search articles..."
+                class="w-full bg-zinc-950 border border-zinc-700 rounded-full py-3 px-6 text-white focus:outline-none focus:border-amber-500 transition-all">
+            <button class="absolute right-2 top-2 p-1 text-zinc-400 hover:text-amber-500"><i
+                    data-lucide="search"></i></button>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+            <button
+                class="px-4 py-1 rounded-full border border-amber-500 bg-amber-500 text-black font-bold text-sm uppercase">All</button>
+            <button
+                class="px-4 py-1 rounded-full border border-zinc-700 hover:border-amber-500 transition-colors text-sm uppercase text-zinc-400 hover:text-white">Tips</button>
+            <button
+                class="px-4 py-1 rounded-full border border-zinc-700 hover:border-amber-500 transition-colors text-sm uppercase text-zinc-400 hover:text-white">Behind
+                Scenes</button>
+            <button
+                class="px-4 py-1 rounded-full border border-zinc-700 hover:border-amber-500 transition-colors text-sm uppercase text-zinc-400 hover:text-white">Weddings</button>
+        </div>
+    </header>
+
+    <!-- Blog Grid -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12" id="blog-posts-container">
+
+            <!-- Post 1 -->
+            <article class="group">
+                <a href="blog-details.html" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Blog Thumb">
+                </a>
+                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                    <span class="text-amber-500 font-bold">Tips</span>
+                    <span>•</span>
+                    <span>Dec 22, 2024</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">5 Tips for the Perfect
+                    Golden Hour Shoot</h3>
+                <p class="text-zinc-400 leading-relaxed mb-4">Mastering the art of natural light is crucial. Here are
+                    our top secrets to getting that warm, ethereal glow in your portraits...</p>
+                <a href="blog-details.html"
+                    class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read
+                    More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </article>
+
+            <!-- Post 2 -->
+            <article class="group">
+                <a href="blog-details.html" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Blog Thumb">
+                </a>
+                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                    <span class="text-amber-500 font-bold">Weddings</span>
+                    <span>•</span>
+                    <span>Nov 15, 2024</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">Choosing Your Wedding
+                    Photographer</h3>
+                <p class="text-zinc-400 leading-relaxed mb-4">Finding the right artist to document your big day can be
+                    overwhelming. Learn what questions to ask and what to look for...</p>
+                <a href="blog-details.html"
+                    class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read
+                    More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </article>
+
+            <!-- Post 3 -->
+            <article class="group">
+                <a href="blog-details.html" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                    <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Blog Thumb">
+                </a>
+                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                    <span class="text-amber-500 font-bold">Behind Scenes</span>
+                    <span>•</span>
+                    <span>Oct 04, 2024</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">A Day in the Life:
+                    Landscape Expedition</h3>
+                <p class="text-zinc-400 leading-relaxed mb-4">Join us as we hike through the Pacific Northwest in search
+                    of the perfect shot. Gear breakdowns, location scouting, and more...</p>
+                <a href="blog-details.html"
+                    class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read
+                    More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </article>
+
+            <!-- Post 4 -->
+            <article class="group">
+                <a href="blog-details.html" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Blog Thumb">
+                </a>
+                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                    <span class="text-amber-500 font-bold">Tips</span>
+                    <span>•</span>
+                    <span>Sep 21, 2024</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">Styling Your Shoot:
+                    What to Wear</h3>
+                <p class="text-zinc-400 leading-relaxed mb-4">Outfit coordination can make or break a photo session.
+                    Here are our dos and don'ts for looking your best in front of the camera...</p>
+                <a href="blog-details.html"
+                    class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read
+                    More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </article>
+
+            <!-- Post 5 -->
+            <article class="group">
+                <a href="blog-details.html" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Blog Thumb">
+                </a>
+                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                    <span class="text-amber-500 font-bold">Commercial</span>
+                    <span>•</span>
+                    <span>Aug 10, 2024</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">The Power of Visual
+                    Branding</h3>
+                <p class="text-zinc-400 leading-relaxed mb-4">In a digital world, your imagery is your first impression.
+                    Discover how professional photography elevates your business authority...</p>
+                <a href="blog-details.html"
+                    class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read
+                    More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </article>
+
+            <!-- Post 6 -->
+            <article class="group">
+                <a href="blog-details.html" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Blog Thumb">
+                </a>
+                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                    <span class="text-amber-500 font-bold">Tips</span>
+                    <span>•</span>
+                    <span>Jul 05, 2024</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">Posing Guide for
+                    Non-Models</h3>
+                <p class="text-zinc-400 leading-relaxed mb-4">Feel awkward in front of the lens? You're not alone.
+                    Simple tips and tricks to help you relax and look natural in your photos...</p>
+                <a href="blog-details.html"
+                    class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read
+                    More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+            </article>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="flex justify-center mt-12 space-x-2">
+            <button
+                class="w-10 h-10 rounded-full border border-amber-500 text-amber-500 font-bold flex items-center justify-center">1</button>
+            <button
+                class="w-10 h-10 rounded-full border border-zinc-700 text-zinc-400 hover:border-white hover:text-white flex items-center justify-center transition-all">2</button>
+            <button
+                class="w-10 h-10 rounded-full border border-zinc-700 text-zinc-400 hover:border-white hover:text-white flex items-center justify-center transition-all"><i
+                    data-lucide="chevron-right" class="w-4 h-4"></i></button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12 px-6 text-center">
+        <p class="text-zinc-500 text-sm">&copy; 2025 Lumina Studio by SAKTHI. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        async function loadBlogs() {
+            try {
+                const response = await fetch('../backend/blogs.php');
+                const blogs = await response.json();
+                const container = document.getElementById('blog-posts-container');
+
+                if (blogs.length > 0) {
+                    container.innerHTML = ''; // Clear static content
+                    blogs.forEach(blog => {
+                        const date = new Date(blog.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+                        const html = `
+                            <article class="group">
+                                <a href="blog-details.html?id=${blog.id}" class="block overflow-hidden rounded-2xl aspect-[16/10] mb-6">
+                                    <img src="../${blog.image}"
+                                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                        alt="${blog.title}" onerror="this.src='https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800'">
+                                </a>
+                                <div class="flex items-center space-x-4 mb-4 text-xs font-mono uppercase text-zinc-500">
+                                    <span class="text-amber-500 font-bold">Blog</span>
+                                    <span>•</span>
+                                    <span>${date}</span>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-3 group-hover:text-amber-500 transition-colors">${blog.title}</h3>
+                                <p class="text-zinc-400 leading-relaxed mb-4">${blog.content.replace(/<[^>]*>/g, '').substring(0, 100)}...</p>
+                                <a href="blog-details.html?id=${blog.id}" class="inline-flex items-center text-sm font-bold uppercase tracking-widest hover:pl-2 transition-all">Read More <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i></a>
+                            </article>
+                        `;
+                        container.innerHTML += html;
+                    });
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.error('Failed to load blogs');
+            }
+        }
+        loadBlogs();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Featured Work | Lumina Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-zinc-950/90 backdrop-blur-md py-4 shadow-xl">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i data-lucide="camera" class="w-8 h-8 text-amber-500"></i>
+                    <span class="text-xl font-bold tracking-tighter text-white uppercase">Lumina Studio</span>
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Home</a>
+                <a href="about.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">About</a>
+                <a href="services.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Services</a>
+                <span class="text-sm tracking-widest uppercase text-amber-500">Portfolio</span>
+                <a href="blog.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Blog</a>
+                <a href="contact.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Contact</a>
+                <button onclick="window.location.href='contact.html'"
+                    class="bg-amber-500 text-zinc-950 px-6 py-2 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-amber-400 transition-all">Book
+                    Now</button>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-white"
+                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-zinc-950 border-t border-zinc-800 py-8 px-6 flex flex-col space-y-6">
+            <a href="index.html" class="text-lg text-white font-light text-left">Home</a>
+            <a href="about.html" class="text-lg text-white font-light text-left">About</a>
+            <a href="services.html" class="text-lg text-white font-light text-left">Services</a>
+            <span class="text-lg text-amber-500 font-bold text-left">Portfolio</span>
+            <a href="blog.html" class="text-lg text-white font-light text-left">Blog</a>
+            <a href="contact.html" class="text-lg text-white font-light text-left">Contact</a>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20 px-6">
+        <div class="max-w-4xl mx-auto text-center mb-20">
+            <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-8">Behind <br> <span
+                    class="text-amber-500 italic">The Lens</span></h1>
+            <p class="text-xl text-zinc-400 leading-relaxed">
+                Every image tells a story. Here, we dive deeper into our most significant projects, exploring the
+                creative process, technical challenges, and the raw emotion captured in every frame.
+            </p>
+        </div>
+
+        <!-- Featured Project 1 -->
+        <article class="max-w-7xl mx-auto mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="relative group overflow-hidden rounded-2xl">
+                    <img src="../src/img/featured/golden-hour.jfif"
+                        class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt="Golden Hour">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div>
+                    <span class="text-amber-500 font-bold tracking-[0.2em] text-sm uppercase mb-4 block">Nature
+                        Series</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Golden Hour</h2>
+                    <p class="text-zinc-400 text-lg leading-relaxed mb-6">
+                        Captured during the fleeting moments of twilight, this series explores the relationship between
+                        natural light and landscapes. We waited three days for the perfect conditions, ensuring every
+                        shadow and highlight told a story of serenity and warmth.
+                    </p>
+                    <ul class="space-y-2 text-zinc-500 font-mono text-sm mb-8">
+                        <li>Location: Pacific Coast Highway</li>
+                        <li>Gear: Sony A7R IV, 35mm f/1.4</li>
+                        <li>Mood: Ethereal, Warm, Timeless</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Featured Project 2 -->
+        <article class="max-w-7xl mx-auto mb-32">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center md:flex-row-reverse">
+                <div class="order-1 md:order-2 relative group overflow-hidden rounded-2xl">
+                    <img src="../src/img/featured/urban-soul.jfif"
+                        class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt="Urban Soul">
+                </div>
+                <div class="order-2 md:order-1">
+                    <span class="text-amber-500 font-bold tracking-[0.2em] text-sm uppercase mb-4 block">Portrait
+                        Series</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Urban Soul</h2>
+                    <p class="text-zinc-400 text-lg leading-relaxed mb-6">
+                        A study of human connection in the modern metropolis. This project strips away the noise of the
+                        city to focus on the individual. The high-contrast black and white processing emphasizes the raw
+                        emotion and character of each subject, creating a powerful narrative of resilience.
+                    </p>
+                    <ul class="space-y-2 text-zinc-500 font-mono text-sm mb-8">
+                        <li>Location: Downtown Brooklyn</li>
+                        <li>Gear: Leica Q2 Monochrom</li>
+                        <li>Mood: Gritty, Authentic, Raw</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- Featured Project 3 -->
+        <article class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div class="relative group overflow-hidden rounded-2xl">
+                    <img src="../src/img/featured/vogue-vibes.jfif"
+                        class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-105"
+                        alt="Vogue Vibes">
+                </div>
+                <div>
+                    <span class="text-amber-500 font-bold tracking-[0.2em] text-sm uppercase mb-4 block">Fashion
+                        Editorial</span>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">Vogue Vibes</h2>
+                    <p class="text-zinc-400 text-lg leading-relaxed mb-6">
+                        Blending high fashion with street style, this editorial pushes the boundaries of conventional
+                        posing. We utilized dynamic angles and bold styling to create images that are as energetic as
+                        they are elegant. A true testament to the power of collaboration between artist and model.
+                    </p>
+                    <ul class="space-y-2 text-zinc-500 font-mono text-sm mb-8">
+                        <li>Location: SoHo, NYC</li>
+                        <li>Gear: Canon R5, 85mm f/1.2</li>
+                        <li>Mood: Chic, Dynamic, Bold</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Dynamic Gallery Section -->
+    <section class="py-20 px-6 bg-zinc-900 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-black uppercase tracking-tighter mb-12 text-center text-amber-500">Recent <span
+                    class="text-white">Uploads</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="gallery-container">
+                <!-- Dynamic Content -->
+                <p class="text-zinc-500 text-center col-span-full">Loading gallery...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-20 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-zinc-500 text-sm">&copy; 2025 Lumina Studio by SAKTHI. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        async function loadGallery() {
+            try {
+                const response = await fetch('../backend/gallery.php');
+                const images = await response.json();
+                const container = document.getElementById('gallery-container');
+
+                if (images.length > 0) {
+                    container.innerHTML = '';
+                    images.forEach(img => {
+                        const html = `
+                            <div class="relative group overflow-hidden rounded-xl">
+                                <img src="../${img.image_path}" class="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-110" alt="${img.title}">
+                                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-center p-4">
+                                    <h3 class="text-xl font-bold text-amber-500 mb-2">${img.title}</h3>
+                                    <span class="text-sm tracking-widest uppercase text-white">${img.category}</span>
+                                </div>
+                            </div>
+                        `;
+                        container.innerHTML += html;
+                    });
+                } else {
+                    container.innerHTML = '<p class="text-zinc-500 text-center col-span-full">No images found.</p>';
+                }
+            } catch (err) {
+                console.error('Failed to load gallery');
+            }
+        }
+        loadGallery();
+    </script>
+</body>
+
+</html>

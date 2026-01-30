@@ -1,0 +1,77 @@
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+@keyframes pulse-slow {
+
+    0%,
+    100% {
+        transform: scale(1.05);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+@keyframes slow-zoom {
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.1);
+    }
+}
+
+.animate-pulse-slow {
+    animation: pulse-slow 20s infinite ease-in-out;
+}
+
+.animate-slow-zoom {
+    animation: slow-zoom 30s infinite alternate linear;
+}
+
+.page-transition {
+    transition: opacity 0.5s ease-in-out;
+}
+
+.hidden-page {
+    display: none !important;
+    opacity: 0;
+}
+
+.masonry {
+    column-count: 1;
+    column-gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .masonry {
+        column-count: 2;
+    }
+}
+
+/* Custom Switch Button Hover Animation */
+.switch-btn {
+    width: 48px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.switch-btn:hover {
+    width: 140px;
+}
+
+.switch-text {
+    opacity: 0;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+}
+
+.switch-btn:hover .switch-text {
+    opacity: 1;
+}

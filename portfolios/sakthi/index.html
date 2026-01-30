@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> SAKTHI </title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins (Headings) and Inter (Body) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- Custom Styles & Color Variables --- */
+        :root {
+            --bg-start: #f8fafc; 
+            --bg-end: #f0f4f7;   
+            --text-dark: #111827;
+            --accent-teal: #14b8a6; 
+            --accent-purple: #9333ea; 
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%);
+        }
+
+        h1, h2, h3, .font-heading {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* --- Custom Animations --- */
+
+        /* 1. Scroll Arrow Bounce */
+        @keyframes bounce-scroll {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .scroll-down-arrow {
+            animation: bounce-scroll 2s infinite;
+        }
+
+        /* 2. Skills Bubble Float */
+        @keyframes float-skill {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .skill-bubble {
+            animation: float-skill 4s ease-in-out infinite;
+        }
+
+        /* 3. Project Card Slide-Up (On Scroll Visibility) */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1.0s cubic-bezier(0.19, 1, 0.22, 1), transform 1.0s cubic-bezier(0.19, 1, 0.22, 1);
+            will-change: opacity, transform;
+        }
+        .scroll-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 4. Timeline Dot Glow */
+        .timeline-dot {
+            transition: all 0.5s ease;
+            box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); 
+        }
+        .timeline-dot.visible {
+            background-color: var(--accent-teal) !important;
+            box-shadow: 0 0 0 8px rgba(20, 184, 166, 0.3); 
+        }
+
+        /* 5. Contact Button Morph */
+        .submit-btn {
+            transition: width 0.3s, background-color 0.3s, border-radius 0.3s, transform 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+        .submit-success {
+            width: 48px !important; 
+            height: 48px !important;
+            border-radius: 50% !important;
+            background-color: #10b981 !important; 
+            transform: scale(1.1);
+            padding: 0 !important;
+        }
+        .submit-success #success-icon {
+            display: block !important;
+        }
+        
+        /* 6. Ripple Effect for CTA */
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.4);
+            animation: ripple-spread 0.6s linear;
+            transform: scale(0);
+            pointer-events: none;
+        }
+        @keyframes ripple-spread {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+
+    <script>
+        // Custom Tailwind Configuration (defines colors for use in classes)
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'teal-primary': 'var(--accent-teal)',
+                        'purple-secondary': 'var(--accent-purple)',
+                        'text-dark': 'var(--text-dark)',
+                    },
+                    boxShadow: {
+                        'card': 'var(--card-shadow)',
+                        'card-hover': '0 15px 40px rgba(0, 0, 0, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="antialiased min-h-screen">
+    
+    <!-- 1. NAVIGATION (Populated by JS for correct local loading) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 p-4 backdrop-blur-md bg-white/70 shadow-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#hero" class="text-2xl font-extrabold font-heading text-teal-primary tracking-wider">SAKTHI</a>
+            <div id="nav-links" class="hidden md:flex space-x-8 text-sm font-medium">
+                <!-- Links inserted here by JS -->
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-2xl text-text-dark hover:text-teal-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12" /><line x1="4" x2="20" y1="6" y2="6" /><line x1="4" x2="20" y1="18" y2="18" /></svg>
+            </button>
+        </div>
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden mt-4 bg-white rounded-lg shadow-lg p-4">
+             <!-- Mobile links inserted here by JS -->
+        </div>
+    </nav>
+
+    <main class="w-full">
+        
+        <!-- 2. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex items-center justify-center relative pt-20">
+            <div class="text-center p-6">
+                <h1 id="hero-heading" class="font-heading text-8xl md:text-9xl lg:text-[10rem] font-extrabold leading-none text-text-dark opacity-0 transition-all duration-1000 ease-in-out transform scale-90">
+                    I’m Sakthi
+                </h1>
+                <p class="text-xl md:text-3xl mt-4 font-light text-gray-600 tracking-wider transition-opacity duration-1000 delay-500 opacity-0" id="hero-subtitle">
+                    Student • Founder • Developer
+                </p>
+
+                <a href="#about" class="inline-block mt-16 px-10 py-4 text-lg font-semibold rounded-full bg-teal-primary text-white shadow-xl hover:shadow-2xl hover:bg-teal-700 transition-all duration-300 relative overflow-hidden" onclick="createRipple(event)">
+                    Explore My Work
+                </a>
+            </div>
+
+            <a href="#about" class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-gray-400 scroll-down-arrow">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="mb-1"><path d="M12 5v14" /><path d="m19 12-7 7-7-7" /></svg>
+            </a>
+        </section>
+        
+        <div class="max-w-7xl mx-auto border-t border-gray-200"></div>
+
+
+        <!-- 3. ABOUT ME SECTION -->
+        <section id="about" class="py-20 lg:py-32 max-w-7xl mx-auto px-6">
+            <h2 class="font-heading text-5xl md:text-7xl font-bold mb-16 text-center text-text-dark/90 scroll-reveal">ABOUT ME</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                
+                <div class="lg:col-span-1 flex justify-center scroll-reveal">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden p-1 shadow-card" 
+                         style="background: linear-gradient(45deg, var(--accent-teal), var(--accent-purple));">
+                        <img 
+                            src="https://placehold.co/800x800/f8fafc/111827?text=SAKTHI+PFP" 
+                            alt="Sakthi's portrait" 
+                            class="w-full h-full object-cover rounded-full"
+                        />
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6 scroll-reveal" style="transition-delay: 0.2s;">
+                    <p class="text-xl font-medium text-teal-primary">
+                        Hi, I’m Sakthi. My journey started with a simple curiosity : <br> how do things work?
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                       I’m currently pursuing an MBA in Business Analytics while leading as the Founder of MR Groups. I blend strategic business insight with technical expertise, with a strong passion for Full Stack Development using modern frameworks like React and Firebase. My mission is to create high-performing, visually refined, and user-focused digital solutions
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-lg">
+                        I strongly believe in constant growth, which is why I’m always building new projects and pursuing professional certifications to stay ahead in the ever-evolving tech and business landscape.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-center bg-white p-8 rounded-xl shadow-card">
+                <div class="counter-container scroll-reveal">
+                    <span data-target="99" data-suffix="+" class="counter-value text-6xl font-extrabold font-heading text-purple-secondary">0</span>
+                    <p class="text-sm uppercase tracking-widest mt-1 text-gray-500">Projects Completed</p>
+                </div>
+                <div class="counter-container scroll-reveal" style="transition-delay: 0.2s;">
+                    <span data-target="8" data-suffix="+" class="counter-value text-6xl font-extrabold font-heading text-purple-secondary">0</span>
+                    <p class="text-sm uppercase tracking-widest mt-1 text-gray-500">Skills Mastered</p>
+                </div>
+                <div class="counter-container scroll-reveal" style="transition-delay: 0.4s;">
+                    <span data-target="30" data-suffix="+" class="counter-value text-6xl font-extrabold font-heading text-purple-secondary">0</span>
+                    <p class="text-sm uppercase tracking-widest mt-1 text-gray-500">Certifications Earned</p>
+                </div>
+            </div>
+
+        </section>
+        
+        <div class="max-w-7xl mx-auto border-t border-gray-200"></div>
+
+
+        <!-- 4. SKILLS SECTION -->
+        <section id="skills" class="py-20 lg:py-32 max-w-7xl mx-auto px-6">
+            <h2 class="font-heading text-5xl md:text-7xl font-bold mb-16 text-center text-text-dark/90 scroll-reveal">TECH STACK</h2>
+
+            <div id="skills-container" class="flex flex-wrap justify-center gap-6">
+                <!-- Skills inserted here by JS -->
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto border-t border-gray-200"></div>
+
+
+        <!-- 5. PROJECTS SECTION (Populated by JS) -->
+        <section id="projects" class="py-20 lg:py-32 max-w-7xl mx-auto px-6">
+            <h2 class="font-heading text-5xl md:text-7xl font-bold mb-16 text-center text-text-dark/90 scroll-reveal">FEATURED PROJECTS</h2>
+
+            <div id="projects-container" class="space-y-24">
+                <!-- Projects inserted here by JS -->
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto border-t border-gray-200"></div>
+
+
+        <!-- 6. JOURNEY / TIMELINE SECTION (Populated by JS) -->
+        <section id="journey" class="py-20 lg:py-32 max-w-7xl mx-auto px-6">
+            <h2 class="font-heading text-5xl md:text-7xl font-bold mb-16 text-center text-text-dark/90 scroll-reveal">MY JOURNEY</h2>
+
+            <div class="relative max-w-4xl mx-auto">
+                <div class="absolute w-1 bg-gray-300 h-full left-4 md:left-1/2 transform md:-translate-x-1/2 rounded-full"></div>
+                
+                <div id="journey-container">
+                    <!-- Journey items inserted here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto border-t border-gray-200"></div>
+
+
+        <!-- 7. CONTACT SECTION -->
+        <section id="contact" class="py-20 lg:py-32 max-w-7xl mx-auto px-6">
+            <h2 class="font-heading text-5xl md:text-7xl font-bold mb-16 text-center text-text-dark/90 scroll-reveal">GET IN TOUCH</h2>
+
+            <div class="max-w-3xl mx-auto bg-white rounded-2xl p-8 md:p-12 shadow-card scroll-reveal">
+                <p class="text-lg text-gray-600 mb-8 text-center">
+                    Have a project idea or just want to chat? Send me a message!
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="text-center">
+                        <p class="text-xs uppercase font-semibold text-gray-400">Email Me</p>
+                        <p class="font-medium text-teal-primary break-all">sakthi@mrcodershub.com</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-xs uppercase font-semibold text-gray-400">Location</p>
+                        <p class="font-medium text-text-dark">Chennai, India</p>
+                    </div>
+                    <div class="text-center flex flex-col items-center">
+                        <p class="text-xs uppercase font-semibold text-gray-400 mb-2">Socials</p>
+                        <div id="social-links-container" class="flex space-x-4">
+                            <!-- Social links inserted here by JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <form id="contact-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    <input type="text" placeholder="Your Name" required class="w-full border border-gray-300 p-3 rounded-lg focus:border-purple-secondary focus:ring-1 focus:ring-purple-secondary outline-none transition-colors">
+                    <input type="email" placeholder="Your Email*" required class="w-full border border-gray-300 p-3 rounded-lg focus:border-purple-secondary focus:ring-1 focus:ring-purple-secondary outline-none transition-colors">
+                    <textarea placeholder="Your Message" rows="5" required class="w-full border border-gray-300 p-3 rounded-lg focus:border-purple-secondary focus:ring-1 focus:ring-purple-secondary outline-none transition-colors"></textarea>
+                    
+                    <button id="submit-btn" type="submit" class="submit-btn flex items-center justify-center w-full h-[48px] text-lg font-semibold rounded-xl bg-purple-secondary text-white shadow-lg hover:bg-purple-700 transition-all duration-300">
+                        <span id="btn-text">Send Message</span>
+                        <svg id="success-icon" class="hidden w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" /></svg>
+                    </button>
+                    <div id="message-box" class="hidden p-3 rounded-lg text-center font-medium"></div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. FOOTER -->
+    <footer class="border-t border-gray-200 py-6 text-center text-sm bg-white/50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-6">
+            <p class="text-gray-500">&copy; <span id="current-year"></span> Sakthi. All rights reserved.</p>
+            <a href="#hero" class="text-gray-500 hover:text-teal-primary transition-colors flex items-center" onclick="scrollToSection('hero')">
+                Back to Top 
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1"><path d="m5 12 7-7 7 7" /><path d="M12 19V5" /></svg>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // --- DATA STRUCTURES (Centralized Content) ---
+        const NAV_ITEMS = ['About', 'Skills', 'Projects', 'Journey', 'Contact'];
+        
+        const SKILLS = [
+            { name: 'HTML5', color: 'bg-orange-500/10 text-orange-600', delay: 0 },
+            { name: 'CSS3', color: 'bg-blue-500/10 text-blue-600', delay: 0.1 },
+            { name: 'JavaScript', color: 'bg-yellow-500/10 text-yellow-600', delay: 0.2 },
+            { name: 'React', color: 'bg-cyan-500/10 text-cyan-600', delay: 0.3 },
+            { name: 'Tailwind CSS', color: 'bg-teal-primary/10 text-teal-primary', delay: 0.4 },
+            { name: 'Firebase', color: 'bg-yellow-600/10 text-yellow-700', delay: 0.5 },
+            { name: 'Python', color: 'bg-blue-700/10 text-blue-800', delay: 0.6 },
+            { name: 'Java', color: 'bg-red-700/10 text-red-800', delay: 0.7 },
+            { name: 'SQL/MySQL', color: 'bg-indigo-700/10 text-indigo-800', delay: 0.8 },
+            { name: 'UI/UX Basics', color: 'bg-pink-500/10 text-pink-600', delay: 0.9 },
+            { name: 'Figma', color: 'bg-purple-secondary/10 text-purple-secondary', delay: 1.0 },
+        ];
+        
+        const PROJECTS = [
+            { title: 'Full Stack E-commerce Clone', desc: 'A modern, responsive e-commerce platform built from scratch. Features user authentication, cart management, and payment integration.', tags: 'React, Redux, Firebase, Stripe', img: 'https://placehold.co/1200x600/111827/f0f4f7?text=E-COMMERCE+DASHBOARD' },
+            { title: 'Smart Home IoT Controller', desc: 'Hardware-software integration project using an Arduino micro-controller to manage and monitor home security via a web interface.', tags: 'Arduino, C++, Node.js, WebSockets', img: 'https://placehold.co/1200x600/9333ea/f0f4f7?text=IOT+WEB+INTERFACE' },
+            { title: 'Personal Finance Tracker', desc: 'A minimalist application to track monthly expenses and visualize spending habits with interactive charts and data exports.', tags: 'Vanilla JS, D3.js, Local Storage', img: 'https://placehold.co/1200x600/14b8a6/111827?text=FINANCE+TRACKER' }
+        ];
+
+        const JOURNEY = [
+            { year: '2025 (Expected)', title: 'Graduation & Launch', desc: 'Seeking roles as a Junior Full Stack or Frontend Developer to apply my knowledge in a professional environment.', side: 'right', img: null },
+            { year: '2024 (Ongoing)', title: 'Full Stack Development', desc: 'Mastered React.js, built multiple full-stack projects using Firebase and Node.js for backend services.', side: 'left', img: 'https://placehold.co/100x100/61DAFB/FFFFFF?text=React' },
+            { year: '2023', title: 'First IoT Project', desc: 'Successfully built and deployed the Smart Home Controller, a major milestone in practical application.', side: 'right', img: 'https://placehold.co/100x100/9333ea/FFFFFF?text=IoT' },
+            { year: '2022', title: 'Academic Start', desc: "Began B.C.A in Computer Applications, focusing on core programming concepts such as Python, Java, and Data Structures & Algorithms (DSA).", side: 'left', img: null }
+        ];
+
+        const SOCIALS = [
+            // GitHub
+            { link: '#', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" /><path d="M9 18c-4.51 2-5-2-7-2" /></svg>' },
+            // LinkedIn
+            { link: '#', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>' },
+            // Placeholder for Instagram/Email Icon
+            { link: '#', svg: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>' },
+        ];
+
+        // --- DYNAMIC CONTENT INSERTERS ---
+        function populateNav() {
+            const navContainer = document.getElementById('nav-links');
+            const mobileMenuContainer = document.getElementById('mobile-menu');
+            
+            const linksHtml = NAV_ITEMS.map(item => `
+                <a href="#${item.toLowerCase()}" class="text-text-dark hover:text-teal-primary transition-colors duration-200">${item}</a>
+            `).join('');
+            
+            const mobileLinksHtml = NAV_ITEMS.map(item => `
+                <a href="#${item.toLowerCase()}" class="block py-2 text-text-dark hover:text-teal-primary transition-colors duration-200">${item}</a>
+            `).join('');
+
+            navContainer.innerHTML = linksHtml;
+            mobileMenuContainer.innerHTML = mobileLinksHtml;
+        }
+
+        function populateSkills() {
+            const skillsContainer = document.getElementById('skills-container');
+            let html = SKILLS.map(skill => `
+                <div class="skill-bubble ${skill.color} px-6 py-3 rounded-full font-medium shadow-sm hover:shadow-lg transition-shadow duration-300 scroll-reveal" 
+                     style="animation-delay: ${skill.delay}s; transition-delay: ${skill.delay}s;">
+                    ${skill.name}
+                </div>
+            `).join('');
+            skillsContainer.innerHTML = html;
+        }
+
+        // ✨ CHANGED: Removed the entire buttons div as no buttons are left
+        function populateProjects() {
+            const projectsContainer = document.getElementById('projects-container');
+            let html = PROJECTS.map((project, index) => {
+                const tagsHtml = project.tags.split(', ').map(tag => `<span class="text-xs font-medium px-3 py-1 rounded-full bg-gray-100 text-text-dark/80">${tag}</span>`).join('');
+                return `
+                    <div class="bg-white rounded-2xl shadow-card overflow-hidden transition-all duration-500 hover:shadow-card-hover scroll-reveal" style="transition-delay: ${index * 0.3}s;">
+                        
+                        <!-- Project Image -->
+                        <div class="h-64 md:h-96 w-full overflow-hidden">
+                            <img src="${project.img}" alt="Screenshot of ${project.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-[1.03]"/>
+                        </div>
+
+                        <!-- Content Overlay -->
+                        <div class="p-8 md:p-12">
+                            <h3 class="font-heading text-4xl font-bold mb-2">${project.title}</h3>
+                            <p class="text-gray-600 mb-6">${project.desc}</p>
+                            
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-2">${tagsHtml}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            projectsContainer.innerHTML = html;
+        }
+
+        function populateJourney() {
+            const journeyContainer = document.getElementById('journey-container');
+            let html = JOURNEY.map((event, index) => {
+                const imgHtml = event.img ? `
+                    <img src="${event.img}" alt="${event.title} icon" class="w-12 h-12 rounded-lg mb-4 shadow-md ${event.side === 'left' ? 'md:ml-auto' : ''}"/>
+                ` : '';
+
+                return `
+                <div class="mb-8 flex ${event.side === 'left' ? 'justify-start md:justify-end' : 'justify-start'} w-full">
+                    <div class="timeline-container w-full md:w-1/2 relative scroll-reveal" style="transition-delay: ${index * 0.2}s;">
+                        
+                        <!-- Timeline Dot (Absolute) -->
+                        <div class="timeline-dot absolute w-8 h-8 rounded-full bg-white border-4 border-gray-300 z-10 
+                            ${event.side === 'left' ? 'left-4 md:right-0 md:translate-x-1/2' : 'left-4 md:left-0 md:-translate-x-1/2'} transform -translate-x-1/2 md:translate-x-0"></div>
+
+                        <!-- Content Card -->
+                        <div class="bg-white p-6 rounded-xl shadow-card ml-12 md:ml-0 ${event.side === 'left' ? 'md:mr-12 md:text-right' : 'md:ml-12 md:text-left'}">
+                            ${imgHtml}
+                            <p class="text-sm font-semibold mb-1 ${event.side === 'left' ? 'text-teal-primary' : 'text-purple-secondary'}">${event.year}</p>
+                            <h3 class="text-xl font-heading font-bold mb-2">${event.title}</h3>
+                            <p class="text-gray-600 text-sm">${event.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+            journeyContainer.innerHTML = html;
+        }
+
+        function populateSocials() {
+            const socialContainer = document.getElementById('social-links-container');
+            let html = SOCIALS.map(social => `
+                <a href="${social.link}" target="_blank" class="text-gray-500 hover:text-purple-secondary transition-colors">
+                    ${social.svg}
+                </a>
+            `).join('');
+            socialContainer.innerHTML = html;
+        }
+
+        // --- GLOBAL JS UTILITIES ---
+        
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+            // Close mobile menu on navigation
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+        
+        // --- HERO SECTION ANIMATION ---
+        function animateHero() {
+            const heading = document.getElementById('hero-heading');
+            const subtitle = document.getElementById('hero-subtitle');
+            
+            setTimeout(() => {
+                if (heading) heading.classList.remove('opacity-0', 'scale-90');
+                if (subtitle) subtitle.classList.remove('opacity-0');
+            }, 100);
+        }
+
+        // --- ABOUT ME: ANIMATED COUNTERS ---
+        function startCounter(el) {
+            if (el.classList.contains('counted')) return; 
+
+            const target = parseInt(el.dataset.target);
+            const suffix = el.dataset.suffix || '';
+            
+            let current = 0;
+            const duration = 1500; 
+            const startTime = performance.now();
+
+            function updateCount(timestamp) {
+                const elapsed = timestamp - startTime;
+                const progress = Math.min(elapsed / duration, 1); 
+                current = progress * target;
+                
+                el.textContent = Math.floor(current) + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    el.classList.add('counted');
+                }
+            }
+            requestAnimationFrame(updateCount);
+        }
+
+        // --- CONTACT FORM: MORPH & RIPPLE ---
+        function createRipple(event) {
+            const button = event.currentTarget;
+            const circle = document.createElement('span');
+            const rect = button.getBoundingClientRect();
+            const diameter = Math.max(rect.width, rect.height);
+            const radius = diameter / 2;
+
+            circle.style.width = circle.style.height = `${diameter}px`;
+            circle.style.left = `${event.clientX - (rect.left + radius)}px`;
+            circle.style.top = `${event.clientY - (rect.top + radius)}px`;
+            circle.classList.add('ripple-effect');
+
+            const existingRipple = button.querySelector('.ripple-effect');
+            if (existingRipple) {
+                existingRipple.remove();
+            }
+
+            button.appendChild(circle);
+        }
+        
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const btnText = document.getElementById('btn-text');
+            const successIcon = document.getElementById('success-icon');
+            const messageBox = document.getElementById('message-box');
+            
+            if (btn.classList.contains('submit-success') || btn.disabled) return;
+            
+            messageBox.classList.add('hidden');
+
+            btn.setAttribute('disabled', 'true');
+            btnText.style.opacity = '0';
+            btn.style.width = `${btn.clientWidth}px`; 
+
+            setTimeout(() => {
+                btn.classList.add('submit-success');
+                successIcon.classList.remove('hidden');
+
+                messageBox.textContent = 'Message sent successfully! I will be in touch soon.';
+                messageBox.classList.remove('hidden', 'bg-red-100', 'text-red-800');
+                messageBox.classList.add('bg-teal-100', 'text-teal-800');
+
+                setTimeout(() => {
+                    btn.classList.remove('submit-success');
+                    successIcon.classList.add('hidden');
+                    btnText.style.opacity = '1';
+                    
+                    document.getElementById('contact-form').reset();
+                    btn.removeAttribute('disabled');
+                    btn.style.width = '100%'; 
+                    messageBox.classList.add('hidden'); // Clear message after reset
+                }, 2000);
+
+            }, 500);
+        }
+
+        // --- SCROLL ANIMATION LOGIC (IntersectionObserver) ---
+        function setupScrollAnimations() {
+            // Observer for general slide-up animations and counters
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseFloat(entry.target.style.transitionDelay || 0);
+                        setTimeout(() => {
+                            entry.target.classList.add('visible');
+
+                            // Start counter logic
+                            const counterValue = entry.target.querySelector('.counter-value');
+                            if (counterValue && !counterValue.classList.contains('counted')) {
+                                startCounter(counterValue);
+                            }
+                        }, delay * 1000); 
+                        
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1 
+            });
+
+            // Observer for Timeline Dot Glow
+            const dotObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const dot = entry.target.querySelector('.timeline-dot');
+                    if (dot) {
+                        if (entry.isIntersecting) {
+                            dot.classList.add('visible');
+                        } else {
+                            dot.classList.remove('visible');
+                        }
+                    }
+                });
+            }, {
+                rootMargin: '-100px 0px -100px 0px', 
+                threshold: 0.8
+            });
+
+            // Apply observers to all targets
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+
+            document.querySelectorAll('.timeline-container').forEach(el => {
+                dotObserver.observe(el);
+            });
+        }
+        
+        // --- MOBILE MENU TOGGLE ---
+        function setupMobileMenu() {
+            const menuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Add event listeners to mobile links to close menu on click
+             mobileMenu.addEventListener('click', (event) => {
+                if (event.target.tagName === 'A') {
+                    scrollToSection(event.target.getAttribute('href').substring(1));
+                }
+            });
+        }
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. Populate all dynamic sections using JS innerHTML
+            populateNav();
+            populateSkills();
+            populateProjects();
+            populateJourney();
+            populateSocials();
+            
+            // 2. Animate Hero Section
+            animateHero();
+            
+            // 3. Setup Mobile Menu
+            setupMobileMenu();
+
+            // 4. Set current year in footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 5. Setup Scroll Animations
+            setupScrollAnimations();
+        });
+    </script>
+</body>
+</html>

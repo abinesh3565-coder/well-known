@@ -1,0 +1,172 @@
+<?php include 'includes/header.php' ?>
+<!--Page Header Start-->
+<section class="page-header clearfix"
+    style="background-image: url(assets/images/backgrounds/course-bg.jpg);">
+    <div class="container">
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="page-header__wrapper clearfix">
+                    <div class="page-header__title">
+                        <h2>Career Guidance Program</h2>
+                    </div>
+                    <div class="page-header__menu">
+                        <ul class="page-header__menu-list list-unstyled clearfix">
+                            <li><a href="<?= base_url() ?>">Home</a></li>
+                            <li class="active">Course Details</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!--Page Header End-->
+
+<!--Start Course Details-->
+<section class="course-details">
+    <div class="container">
+        <div class="row">
+            <!--Start Course Details Content-->
+            <div class="col-xl-8 col-lg-8">
+                <div class="course-details__content">
+                    <!--Start Single Courses One-->
+                    <div class="courses-one__single style2 wow fadeInLeft" data-wow-delay="0ms"
+                        data-wow-duration="1000ms">
+                        <div class="courses-one__single-img">
+                            <img src="assets/images/courses/career-guidance.jpeg" class="object-cover" alt="" />
+                            <div class="overlay-text">
+                                <p>Featured</p>
+                            </div>
+                        </div>
+                        <div class="courses-one__single-content">
+                            <h4 class="courses-one__single-content-title">A Step-by-Step Career Guidance Program</h4>
+                            <div class="courses-one__single-content-review-box">
+                                <ul class="list-unstyled">
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                    <li><i class="fa fa-star"></i></li>
+                                </ul>
+                                <div class="rateing-box">
+                                    <span>(100)</span>
+                                </div>
+                            </div>
+                            <div class="course-details__content-text1">
+                                <p>At MR Coders Hub, we believe in empowering aspiring developers and IT professionals with the right skills and industry knowledge. Our Career Guidance Program is designed to help individuals navigate their career paths, offering mentorship, hands-on training, and certification guidance.</p>
+                            </div>
+
+                            <div class="course-details__content-text2">
+                                <p>Whether you're a beginner looking to start a career in programming or an experienced developer aiming for certification, our expert-led sessions provide valuable insights into industry trends, job opportunities, and skill development.</p>
+                            </div>
+
+                            <div class="course-details__content-list">
+
+                                <ul class="list-unstyled">
+                                    <li>
+                                        <div class="icon">
+                                            <span class="icon-confirmation"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>Explore various career paths in programming, from web development to data science and software engineering.</p>
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <div class="icon">
+                                            <span class="icon-confirmation"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>Receive expert mentorship and personalized career counseling to choose the right direction in the tech industry.</p>
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <div class="icon">
+                                            <span class="icon-confirmation"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>Develop essential technical and soft skills needed to excel in job interviews and workplace environments.</p>
+                                        </div>
+                                    </li>
+
+                                    <li>
+                                        <div class="icon">
+                                            <span class="icon-confirmation"></span>
+                                        </div>
+                                        <div class="text">
+                                            <p>Gain hands-on experience through real-world projects, internships, and industry collaborations.</p>
+                                        </div>
+                                    </li>
+                                </ul>
+
+                            </div>
+
+
+                        </div>
+                    </div>
+                    <!--End Single Courses One-->
+                </div>
+            </div>
+            <!--End Course Details Content-->
+
+            <!--Start Course Details Sidebar-->
+            <div class="col-xl-4 col-lg-4">
+                <div class="course-details__sidebar">
+                    <div class="course-details__price wow fadeInUp animated" data-wow-delay="0.1s">
+                        <h2 class="course-details__price-amount">FREE</h2>
+                        <div class="course-details__price-btn">
+                            <a href="contact.php" class="thm-btn">Join This Course</a>
+                        </div>
+                    </div>
+
+                    <div class="course-details__sidebar-meta wow fadeInUp animated" data-wow-delay="0.3s">
+                        <ul class="course-details__sidebar-meta-list list-unstyled">
+
+                            <li class="course-details__sidebar-meta-list-item">
+                                <div class="icon">
+                                    <a href=""><i class="far fa-folder-open"></i></a>
+                                </div>
+                                <div class="text">
+                                    <p><a href="#">Lessons: <span>1</span></a></p>
+                                </div>
+                            </li>
+
+                            <li class="course-details__sidebar-meta-list-item">
+                                <div class="icon">
+                                    <a href=""><i class="fas fa-play"></i></a>
+                                </div>
+                                <div class="text">
+                                    <p><a href="#">Duration: <span>2 Days</span></a></p>
+                                </div>
+                            </li>
+
+                            <li class="course-details__sidebar-meta-list-item">
+                                <div class="icon">
+                                    <a href=""><i class="far fa-flag"></i></a>
+                                </div>
+                                <div class="text">
+                                    <p><a href="#">Skill Level: <span>Beginner</span></a></p>
+                                </div>
+                            </li>
+
+                            <li class="course-details__sidebar-meta-list-item">
+                                <div class="icon">
+                                    <a href=""><i class="far fa-bell"></i></a>
+                                </div>
+                                <div class="text">
+                                    <p><a href="#">Language: <span>Tamil</span></a></p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!--End Course Details Sidebar-->
+        </div>
+    </div>
+</section>
+<!--End Course Details-->
+
+<?php include 'includes/footer.php' ?>

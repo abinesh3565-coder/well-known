@@ -1,0 +1,8 @@
+[20-Feb-2025 05:11:12 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mail() in /home4/codeingi/mrcodershub.com/mailer.php:53
+Stack trace:
+#0 {main}
+  thrown in /home4/codeingi/mrcodershub.com/mailer.php on line 53
+[20-Feb-2025 05:20:02 UTC] PHP Fatal error:  Uncaught Error: Call to undefined function mail() in /home4/codeingi/mrcodershub.com/mailer.php:53
+Stack trace:
+#0 {main}
+  thrown in /home4/codeingi/mrcodershub.com/mailer.php on line 53

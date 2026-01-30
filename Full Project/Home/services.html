@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | Lumina Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-zinc-950/90 backdrop-blur-md py-4 shadow-xl">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <i data-lucide="camera" class="w-8 h-8 text-amber-500"></i>
+                    <span class="text-xl font-bold tracking-tighter text-white uppercase">Lumina Studio</span>
+                </a>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="index.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Home</a>
+                <a href="about.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">About</a>
+                <a href="services.html" class="nav-link text-sm tracking-widest uppercase text-amber-500">Services</a>
+                <a href="featured-work.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Portfolio</a>
+                <a href="blog.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Blog</a>
+                <a href="contact.html"
+                    class="nav-link text-sm tracking-widest uppercase text-gray-300 hover:text-white transition-colors">Contact</a>
+                <button onclick="window.location.href='contact.html'"
+                    class="bg-amber-500 text-zinc-950 px-6 py-2 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-amber-400 transition-all">Book
+                    Now</button>
+            </div>
+
+            <button class="md:hidden text-white"
+                onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <div id="mobile-menu"
+            class="hidden md:hidden absolute top-full left-0 w-full bg-zinc-950 border-t border-zinc-800 py-8 px-6 flex flex-col space-y-6">
+            <a href="index.html" class="text-lg text-white font-light text-left">Home</a>
+            <a href="about.html" class="text-lg text-white font-light text-left">About</a>
+            <a href="services.html" class="text-lg text-amber-500 font-bold text-left">Services</a>
+            <a href="featured-work.html" class="text-lg text-white font-light text-left">Portfolio</a>
+            <a href="blog.html" class="text-lg text-white font-light text-left">Blog</a>
+            <a href="contact.html" class="text-lg text-white font-light text-left">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="pt-32 pb-20 px-6 text-center">
+        <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">Our <span
+                class="text-amber-500 italic">Services</span></h1>
+        <p class="max-w-2xl mx-auto text-xl text-zinc-400 leading-relaxed">
+            Professional photography solutions tailored to your unique needs. From intimate weddings to grand commercial
+            campaigns, we cover it all.
+        </p>
+    </header>
+
+    <!-- Services Grid -->
+    <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Service 1: Wedding -->
+            <div
+                class="group bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-500 transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Wedding">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="heart" class="text-amber-500"></i>
+                        <h3 class="text-2xl font-bold">Wedding Photography</h3>
+                    </div>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">Cinematic storytelling of your special day. We capture
+                        the big moments and the quiet whispers with equal care.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="service-details.html"
+                            class="text-white font-bold uppercase tracking-widest text-xs hover:text-amber-500 transition-colors">View
+                            Details</a>
+                        <a href="contact.html" class="text-amber-500 hover:text-white transition-colors"><i
+                                data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2: Portrait -->
+            <div
+                class="group bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-500 transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Portrait">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="user" class="text-amber-500"></i>
+                        <h3 class="text-2xl font-bold">Portrait Photography</h3>
+                    </div>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">Authentic portraits that reveal your true self.
+                        Perfect for professionals, families, and creative artists.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="service-details.html"
+                            class="text-white font-bold uppercase tracking-widest text-xs hover:text-amber-500 transition-colors">View
+                            Details</a>
+                        <a href="contact.html" class="text-amber-500 hover:text-white transition-colors"><i
+                                data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3: Events -->
+            <div
+                class="group bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-500 transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Events">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="calendar" class="text-amber-500"></i>
+                        <h3 class="text-2xl font-bold">Event Coverage</h3>
+                    </div>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">Comprehensive coverage for corporate events, parties,
+                        and galas. We document the atmosphere and the action.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="service-details.html"
+                            class="text-white font-bold uppercase tracking-widest text-xs hover:text-amber-500 transition-colors">View
+                            Details</a>
+                        <a href="contact.html" class="text-amber-500 hover:text-white transition-colors"><i
+                                data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 4: Commercial -->
+            <div
+                class="group bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-500 transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Commercial">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="briefcase" class="text-amber-500"></i>
+                        <h3 class="text-2xl font-bold">Product & Commercial</h3>
+                    </div>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">High-impact visuals for brands. We create images that
+                        sell your products and tell your brand story.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="service-details.html"
+                            class="text-white font-bold uppercase tracking-widest text-xs hover:text-amber-500 transition-colors">View
+                            Details</a>
+                        <a href="contact.html" class="text-amber-500 hover:text-white transition-colors"><i
+                                data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 5: Travel -->
+            <div
+                class="group bg-zinc-900 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-500 transition-all duration-300">
+                <div class="h-64 overflow-hidden relative">
+                    <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&q=80&w=800"
+                        class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        alt="Travel">
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-transparent transition-all"></div>
+                </div>
+                <div class="p-8">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <i data-lucide="map-pin" class="text-amber-500"></i>
+                        <h3 class="text-2xl font-bold">Travel & Landscape</h3>
+                    </div>
+                    <p class="text-zinc-400 mb-6 leading-relaxed">Breathtaking scenic photography for magazines, prints,
+                        and tourism boards. Capturing the world's beauty.</p>
+                    <div class="flex items-center justify-between">
+                        <a href="service-details.html"
+                            class="text-white font-bold uppercase tracking-widest text-xs hover:text-amber-500 transition-colors">View
+                            Details</a>
+                        <a href="contact.html" class="text-amber-500 hover:text-white transition-colors"><i
+                                data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 px-6 bg-amber-500 text-zinc-950 text-center">
+        <h2 class="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-8">Ready to create something magic?
+        </h2>
+        <button onclick="window.location.href='contact.html'"
+            class="bg-zinc-950 text-white px-10 py-5 rounded-full font-bold uppercase tracking-widest hover:bg-white hover:text-zinc-950 transition-all shadow-2xl">Start
+            Your Project</button>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 py-12 px-6 text-center">
+        <p class="text-zinc-500 text-sm">&copy; 2025 Lumina Studio by SAKTHI. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
