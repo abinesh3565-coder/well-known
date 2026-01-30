@@ -7,22 +7,22 @@ namespace Composer\Autoload;
 class ComposerStaticInitb53c73ca0c5ee4dce3a15a0081c0e829
 {
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'PHPMailer\\PHPMailer\\' => 20,
         ),
-        'M' => 
+        'M' =>
         array (
             'Melbahja\\Seo\\' => 13,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'PHPMailer\\PHPMailer\\' => 
+        'PHPMailer\\PHPMailer\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpmailer/phpmailer/src',
         ),
-        'Melbahja\\Seo\\' => 
+        'Melbahja\\Seo\\' =>
         array (
             0 => __DIR__ . '/..' . '/melbahja/seo/src',
         ),
